@@ -209,7 +209,7 @@ wrap_rmw_take_sequence(
   auto ret = reinterpret_cast<decltype(rmw_take_sequence) *>(impl)(
     subscription, count, message_sequence, message_info_sequence, taken, allocation);
   if (ret == RMW_RET_OK && *taken > 0) {
-    for (size_t i = 0; i < message_info_sequence->size; i++) {
+    for (size_t i = 0; i < *taken; i++) {
       StatCollector::instance().onReceive(subscription, message_info_sequence->data + i);
     }
   }
